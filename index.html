@@ -67,6 +67,8 @@ label.l{display:block;font-size:12px;color:var(--mu);margin-top:10px}label.ck{di
 .mk{width:20px;height:20px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px rgba(0,0,0,.25),0 2px 6px rgba(0,0,0,.4)}
 .leaflet-popup-content-wrapper,.leaflet-popup-tip{background:var(--cd);color:var(--tx)}.leaflet-popup-content{margin:12px 14px;line-height:1.5}
 @media(min-width:760px){#map{height:260px}}
+body{font-size:17px}.btn{height:46px;font-size:16px}.in{height:50px;font-size:17px}.tabs .btn{height:44px;font-size:16px}
+.k div{font-size:25px}.k small{font-size:13px}.pf{font-size:30px}.mh b{font-size:24px}.mm{font-size:18px}.sm{font-size:14px}.lst{font-size:15px}.mr{font-size:15px}.tag{font-size:12px}h2{font-size:14px}label.l{font-size:14px}.use b{font-size:20px}.r{padding:10px 0}.hw .t b{font-size:17px}.hw .t span{font-size:13px}.sn button{height:48px;font-size:16px}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute"><symbol id="bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol><symbol id="moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4 6.5 6.5 0 0 0 20 14.5z"/></symbol><symbol id="ic-bld" viewBox="0 0 24 24"><path d="M4 21V5a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v16M14 9h5a1 1 0 0 1 1 1v11M3 21h18M8 8h2M8 12h2M8 16h2"/></symbol><symbol id="ic-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol><symbol id="ic-doc" viewBox="0 0 24 24"><path d="M7 3h8l4 4v14H7zM15 3v4h4M10 12h6M10 16h6"/></symbol><symbol id="ic-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol><symbol id="ic-pct" viewBox="0 0 24 24"><path d="M19 5 5 19"/><circle cx="7" cy="7" r="2"/><circle cx="17" cy="17" r="2"/></symbol><symbol id="ic-tag" viewBox="0 0 24 24"><path d="M20 12 12 20 4 12V4h8z"/><circle cx="8.5" cy="8.5" r="1"/></symbol><symbol id="ic-cal" viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></symbol><symbol id="ic-usr" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M17 4.5a3.5 3.5 0 0 1 0 7M21.5 20a6.5 6.5 0 0 0-4-6"/></symbol><symbol id="ic-rep" viewBox="0 0 24 24"><path d="M5 3h14v18H5zM9 8h6M9 12h6M9 16h4"/></symbol><symbol id="ic-all" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol><symbol id="ic-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/></symbol><symbol id="ic-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></symbol><symbol id="ic-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol><symbol id="ic-warn" viewBox="0 0 24 24"><path d="M12 3 2 20h20zM12 10v4M12 17v.5"/></symbol><symbol id="out" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></symbol></svg>
 <div id="login"><div class="lb"><div class="logo"><svg class="i"><use href="#bolt"/></svg></div><h1>Premium Energy</h1><p>Электр зарядка ҳисобот тизимига кириш</p>
@@ -87,7 +89,7 @@ const f=n=>Math.round(+n||0).toLocaleString("ru-RU"),mm=n=>Math.abs(n)>=1e6?(n/1
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const P2=n=>String(n).padStart(2,"0"),addM=(m,k)=>{const d=new Date(+m.slice(0,4),+m.slice(5,7)-1+k,1);return d.getFullYear()+"-"+P2(d.getMonth()+1)+"-01"};
 const today=()=>{const d=new Date();return d.getFullYear()+"-"+P2(d.getMonth()+1)+"-"+P2(d.getDate())};
-let role,mon,view="d",DB={},editor=false;
+let role,mon,view="d",DB={},editor=false,ME="";
 function toast(t){const e=$("toast");e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,3500)}
 const tiles=v=>{v=Math.max(0,Math.round(+v||0));return'<div class="tl">'+String(v).padStart(6,"0").split("").map(d=>`<b>${d}</b>`).join("")+'<i>Кв·с</i></div>'};
 function term(p){return(p.point_terms||[]).filter(t=>t.valid_from<=mon).sort((a,b)=>b.valid_from.localeCompare(a.valid_from))[0]}
@@ -167,8 +169,19 @@ function mcard(p,t){const rd=DB.rd.find(x=>x.point_id==p.id&&x.month==mon),pe=DB
  +blk("s","Давлат",s,e,rd)+`<div class="rw"><span>Кўрсаткич санаси</span><b>${rd?.read_date||today()}</b></div><div class="rw"><span>Ҳисоблагич рақами</span><b>№ ${esc(String(p.meter_no||"—").replace(/^\s*№\s*/,""))}</b></div>`
  +(dv?blk("d","Аппарат",ds,de,dd,`<input class="in" data-f="n" value="${esc(dn)}" placeholder="Аппарат номи">`):(t?`<div class="s" style="margin-top:14px">Дастур сессиялари</div><div class="lst">${DB.sa.filter(x=>x.point_id==p.id).map(x=>`<div><span>${x.sale_date} · ${f(x.kwh)} кВт·с ${esc(x.pay_type||"")}</span><button data-ds2="${x.id}">✕</button></div>`).join("")}</div><div class="row2"><input class="in" type="date" data-sa="d" value="${today()}"><input class="in" data-sa="k" inputmode="decimal" placeholder="кВт·с"></div><button class="btn" style="width:100%;margin-top:8px" data-add="${p.id}">Сессия қўшиш</button>`:'<div class="s">Нуқта шартлари киритилмаган (Созламалар)</div>'))
  +`<button class="btn pri" data-save="${p.id}">Сақлаш</button>`+(rd||dd?`<button class="btn" style="width:100%;margin-top:8px;color:var(--bad)" data-del="${p.id}">Шу ойнинг кўрсаткичини ўчириш</button>`:"")+`</div>`}
-const closed=()=>DB.pe[0]?.closed;
-function entry(){return(closed()?'<div class="c" style="margin-bottom:12px">Бу давр ёпилган, ўзгартириш мумкин эмас.</div>':'')+'<div class="g">'+DB.pt.map(p=>mcard(p,term(p))).join("")+'</div>'}
+const closed=()=>DB.pe.some(p=>p.month==mon&&p.closed);
+function pbar(){const c=closed();return`<div class="c" style="margin-bottom:12px;display:flex;align-items:center;gap:12px"><div style="flex:1">${c?'🔒 <b>Ой ёпилган</b><div style="color:var(--mu);font-size:14px">Маълумотни ўзгартириб бўлмайди</div>':'<b>Ой очиқ</b><div style="color:var(--mu);font-size:14px">Ҳисобот тайёр бўлгач ойни ёпинг</div>'}</div>${c?(role=="admin"?'<button class="btn" id="po">Очиш</button>':""):'<button class="btn pri" id="pc" style="width:auto;margin:0">Ойни ёпиш</button>'}</div>`}
+function mcardL(p,t){let h=mcard(p,t);if(!closed())return h;
+ return h.replace(/<input /g,"<input disabled ").replace(/<button class="btn pri" data-save[^>]*>[^<]*<\/button>/,"").replace(/<button class="btn" style="[^"]*" data-del[^>]*>[^<]*<\/button>/,"").replace(/<button class="btn" style="[^"]*" data-add[^>]*>[^<]*<\/button>/,"").replace(/<button data-ds2[^>]*>✕<\/button>/g,"")}
+function expsL(){let h=exps();if(!closed())return pbar()+h;
+ return pbar()+h.replace(/^<div class="c"><label class="l">Нуқта<\/label>[\s\S]*?id="xs">[^<]*<\/button><\/div>/,'<div class="c">🔒 Бу ой ёпилган: чиқим қўшиб ёки ўчириб бўлмайди.</div>').replace(/<button data-dx[^>]*>✕<\/button>/g,"")}
+function entry(){return pbar()+'<div class="g">'+DB.pt.map(p=>mcardL(p,term(p))).join("")+'</div>'}
+async function closeM(){if(!confirm("Ойни ёпасизми? Ёпилгандан кейин маълумотни ўзгартириб бўлмайди (фақат парол билан очилади)."))return;
+ const r=await sb.from("periods").upsert({month:mon,closed:true});r.error?toast(r.error.message):(toast("Ой ёпилди"),await refresh())}
+function reopen(){$("sb").innerHTML='<div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:19px">Ойни очиш</b><button class="btn" id="cl">✕</button></div><p style="color:var(--mu)">Ойни очиш учун ўз паролингизни киритинг.</p><input class="in" id="pw2" type="password" placeholder="Парол" autocomplete="current-password"><div class="err" id="pe"></div><button class="btn pri" id="pok">Тасдиқлаш</button>';
+ $("sheet").hidden=false;$("cl").onclick=()=>$("sheet").hidden=true;
+ $("pok").onclick=async()=>{const a=await sb.auth.signInWithPassword({email:ME,password:$("pw2").value});if(a.error)return $("pe").textContent="Парол нотўғри";
+  const r=await sb.from("periods").update({closed:false}).eq("month",mon);if(r.error)return $("pe").textContent=r.error.message;$("sheet").hidden=true;toast("Ой очилди");await refresh()}}
 async function saveCard(pid){const c=document.querySelector(`[data-p="${pid}"]`),p=DB.pt.find(x=>x.id==pid),t=term(p),rd=DB.rd.find(x=>x.point_id==pid&&x.month==mon);
  const v=(k,fl)=>{const e=c.querySelector(`[data-k="${k}"] [data-f="${fl}"]`);return e&&e.value!==""?+e.value:null};
  let s=v("s","s")??(c.dataset.s!==""?+c.dataset.s:null),e=v("s","e");
@@ -194,7 +207,6 @@ const SEC=[
 {k:"tt",n:"Солиқ турлари",i:"pct",t:"tax_types",get:()=>DB.tt,lbl:r=>`<b>${esc(r.name)}</b><small>${KD[r.kind]}</small>`,fl:[["name","Номи","text"],["kind","Қандай ҳисобланади","opt:"+Object.keys(KD).map(k=>k+"="+KD[k]).join(",")]]},
 {k:"ft",n:"Солиқ ставкалари",i:"pct",t:"firm_taxes",get:()=>DB.ft,lbl:r=>`<b>${esc(DB.fi.find(x=>x.id==r.firm_id)?.name||"")} · ${esc(r.tax_types?.name)}</b><small>${r.tax_types?.kind=="per_kwh"?f(r.rate)+" сўм/кВт·с":pct1(r.rate)} · ${r.valid_from}-дан</small>`,fl:[["firm_id","Фирма","@fi"],["tax_type_id","Солиқ тури","@tt"],["rate","Ставка (% ёки сўм/кВт·с)","rate"],["valid_from","Қайси сандан бошлаб","date"]]},
 {k:"et",n:"Чиқим турлари",i:"tag",t:"expense_types",arch:1,get:()=>DB.et,lbl:r=>`<b>${esc(r.name)}</b>`,fl:[["name","Номи","text"]]},
-{k:"pe",n:"Ойни ёпиш",i:"cal",t:"periods",pk:"month",get:()=>DB.pe,lbl:r=>`<b>${r.month.slice(0,7)}</b><small>${r.closed?"ёпилган":"очиқ"}</small>`,fl:[["month","Ой (1-сана)","date"],["closed","Ёпиш","bool"]]},
 {k:"us",n:"Фойдаланувчилар",i:"usr",admin:1},
 {k:"st",n:"Огоҳлантириш",i:"warn"},
 {k:"bk",n:"Нусха юклаш",i:"doc"},
@@ -228,9 +240,9 @@ async function rmRow(s,id){const w={fi:"Фирма ва унга тегишли 
 /* ---------- умумий ---------- */
 async function refresh(){await load();render()}
 async function mrefresh(){await loadMonth();render()}
-function render(){const v=$("v");v.innerHTML=view=="d"?dash():view=="r"?rep():view=="e"?entry():view=="x"?exps():sets();
+function render(){const v=$("v");v.innerHTML=view=="d"?dash():view=="r"?rep():view=="e"?entry():view=="x"?expsL():sets();
  document.querySelectorAll("#tabs .btn").forEach(b=>b.classList.toggle("on",b.dataset.v==view));if(view=="d")mapInit()}
-async function enter(s){const u=s.user;$("who").textContent=u.email;
+async function enter(s){const u=s.user;$("who").textContent=ME=u.email;
  const{data}=await sb.from("profiles").select("role").eq("user_id",u.id).maybeSingle();role=data?.role;if(!role||role=="pending"){$("er").textContent="Ҳисобингиз ҳали тасдиқланмаган. Админга хабар беринг.";await sb.auth.signOut();return}editor=role=="admin"||role=="accountant";
  document.querySelectorAll("[data-w]").forEach(b=>b.hidden=!editor);$("login").hidden=true;$("app").hidden=false;
  const o=[];for(let k=0;k<24;k++){const d=new Date(2027,k,1);o.push(`<option value="${d.getFullYear()}-${P2(d.getMonth()+1)}-01">${MN[d.getMonth()]} ${d.getFullYear()}</option>`)}
@@ -250,6 +262,8 @@ $("v").onclick=async e=>{const t=e.target;let b;
  if(b=t.closest("[data-rm]"))return rmRow(SEC.find(x=>x.k==sk),b.dataset.rm);
  if(t.closest("[data-cx]")){EDIT=null;return render()}
  if(t.id=="pr")return print();
+ if(t.id=="pc")return closeM();
+ if(t.id=="po")return reopen();
  if(t.id=="mt"){MO=!MO;return render()}
  if(t.closest("[data-geo]")){if(!navigator.geolocation)return toast("Браузер жойлашувни қўллаб-қувватламайди");toast("Жойлашув аниқланяпти…");
   return navigator.geolocation.getCurrentPosition(g=>{const i=t.closest("form").elements.geo;i.value=g.coords.latitude.toFixed(6)+", "+g.coords.longitude.toFixed(6);toast("Жойлашув олинди")},()=>toast("Жойлашувга рухсат берилмади"),{enableHighAccuracy:true,timeout:15000})}
