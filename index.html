@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Premium Energy — ҳисобот тизими</title>
-<link rel="preconnect" href="https://mpkxqmuhuwviqsyfmtho.supabase.co" crossorigin><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0d9488"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Premium Energy">
+<link rel="preconnect" href="https://mpkxqmuhuwviqsyfmtho.supabase.co" crossorigin><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0d9488"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Premium Energy">
 <script>try{var t=localStorage.getItem("th")}catch(e){}document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light")</script>
 <style>
 :root{--bg:#f2f4f8;--cd:#fff;--tx:#0f172a;--mu:#64748b;--bd:#e2e8f0;--ac:#0d9488;--a2:#2563eb;--ok:#16a34a;--bad:#dc2626;--sh:0 8px 24px rgba(15,23,42,.08);color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -69,13 +69,15 @@ label.l{display:block;font-size:12px;color:var(--mu);margin-top:10px}label.ck{di
 @media(min-width:760px){#map{height:260px}}
 body{font-size:17px}.btn{height:46px;font-size:16px}.in{height:50px;font-size:17px}.tabs .btn{height:44px;font-size:16px}
 .k div{font-size:25px}.k small{font-size:13px}.pf{font-size:30px}.mh b{font-size:24px}.mm{font-size:18px}.sm{font-size:14px}.lst{font-size:15px}.mr{font-size:15px}.tag{font-size:12px}h2{font-size:14px}label.l{font-size:14px}.use b{font-size:20px}.r{padding:10px 0}.hw .t b{font-size:17px}.hw .t span{font-size:13px}.sn button{height:48px;font-size:16px}
-</style></head><body>
+#login{display:none}.guest #login{display:grid}#app{display:none}.in #app{display:block}
+#map.dk .leaflet-tile-pane{filter:brightness(.72) contrast(1.05) saturate(.85)}
+</style></head><body class="guest">
 <svg width="0" height="0" style="position:absolute"><symbol id="bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol><symbol id="moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4 6.5 6.5 0 0 0 20 14.5z"/></symbol><symbol id="ic-bld" viewBox="0 0 24 24"><path d="M4 21V5a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v16M14 9h5a1 1 0 0 1 1 1v11M3 21h18M8 8h2M8 12h2M8 16h2"/></symbol><symbol id="ic-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol><symbol id="ic-doc" viewBox="0 0 24 24"><path d="M7 3h8l4 4v14H7zM15 3v4h4M10 12h6M10 16h6"/></symbol><symbol id="ic-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol><symbol id="ic-pct" viewBox="0 0 24 24"><path d="M19 5 5 19"/><circle cx="7" cy="7" r="2"/><circle cx="17" cy="17" r="2"/></symbol><symbol id="ic-tag" viewBox="0 0 24 24"><path d="M20 12 12 20 4 12V4h8z"/><circle cx="8.5" cy="8.5" r="1"/></symbol><symbol id="ic-cal" viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></symbol><symbol id="ic-usr" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M17 4.5a3.5 3.5 0 0 1 0 7M21.5 20a6.5 6.5 0 0 0-4-6"/></symbol><symbol id="ic-rep" viewBox="0 0 24 24"><path d="M5 3h14v18H5zM9 8h6M9 12h6M9 16h4"/></symbol><symbol id="ic-all" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol><symbol id="ic-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/></symbol><symbol id="ic-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></symbol><symbol id="ic-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol><symbol id="ic-warn" viewBox="0 0 24 24"><path d="M12 3 2 20h20zM12 10v4M12 17v.5"/></symbol><symbol id="out" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></symbol></svg>
 <div id="login"><div class="lb"><div class="logo"><svg class="i"><use href="#bolt"/></svg></div><h1>Premium Energy</h1><p>Электр зарядка ҳисобот тизимига кириш</p>
 <input class="in" id="em" type="email" placeholder="Email" autocomplete="username"><input class="in" id="pw" type="password" placeholder="Парол (камида 6 белги)" autocomplete="current-password">
 <div class="err" id="er"></div><button class="btn pri" id="go">Кириш</button><button class="btn" id="su" style="width:100%;margin-top:8px">Рўйхатдан ўтиш</button><button class="btn" id="ins" style="width:100%;margin-top:8px" hidden>📲 Телефонга ўрнатиш</button></div>
 <div class="foot" style="position:fixed;bottom:0;left:0;right:0">© Premium Energy · Ишлаб чиқарувчи: <b>AE Ecosystem</b> · v1.0</div></div>
-<div id="app" hidden><header><div class="hw"><div class="logo"><svg class="i"><use href="#bolt"/></svg></div><div class="t"><b>Premium Energy</b><span id="who"></span></div>
+<div id="app"><header><div class="hw"><div class="logo"><svg class="i"><use href="#bolt"/></svg></div><div class="t"><b>Premium Energy</b><span id="who"></span></div>
 <select id="mo" class="btn"></select><button class="btn" id="th" aria-label="Режим"><svg class="i"><use href="#moon"/></svg></button><button class="btn" id="lo" aria-label="Чиқиш"><svg class="i"><use href="#out"/></svg></button></div>
 <div class="tabs" id="tabs"><button class="btn on" data-v="d"><svg class="i"><use href="#ic-all"/></svg>Дашборд</button><button class="btn" data-v="r"><svg class="i"><use href="#ic-rep"/></svg>Ҳисобот</button><button class="btn" data-v="e" data-w><svg class="i"><use href="#ic-bolt"/></svg>Киритиш</button><button class="btn" data-v="x" data-w><svg class="i"><use href="#ic-tag"/></svg>Чиқимлар</button><button class="btn" data-v="s" data-w><svg class="i"><use href="#ic-gear"/></svg>Созламалар</button></div></div></header>
 <main><div id="v"></div><div class="foot">Ҳисобот тизими · Ишлаб чиқарувчи: <b>AE Ecosystem</b> · v1.0</div></main></div>
@@ -151,8 +153,8 @@ function mapBlock(){const g=DB.pt.filter(p=>p.lat!=null&&p.lng!=null);if(!g.leng
 const lf=()=>LFP||(LFP=new Promise((ok,no)=>{const c=document.createElement("link");c.rel="stylesheet";c.href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css";document.head.appendChild(c);const e=document.createElement("script");e.src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js";e.onload=ok;e.onerror=()=>{LFP=null;no()};document.head.appendChild(e)}));
 async function mapInit(){if(MAP){MAP.remove();MAP=null}const el=$("map");if(!el)return;
  try{await lf()}catch(e){el.innerHTML='<div style="padding:20px;color:var(--mu)">Харита юкланмади. Интернетни текширинг.</div>';return}
- if($("map")!==el)return;const dk=document.documentElement.dataset.theme=="dark";MAP=L.map(el,{scrollWheelZoom:false});
- L.tileLayer(dk?"https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png":"https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:18,attribution:"© OpenStreetMap"+(dk?" © CARTO":"")}).addTo(MAP);
+ if($("map")!==el)return;const dk=document.documentElement.dataset.theme=="dark";el.classList.toggle("dk",dk);MAP=L.map(el,{scrollWheelZoom:false});
+ L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",{maxZoom:19,attribution:"© OpenStreetMap © CARTO"}).addTo(MAP);
  const b=[];dash();DB.L.forEach((o,i)=>{const p=DB.pt.find(x=>x.id==o.point_id);if(!p||p.lat==null)return;const c=!o.revenue?"#94a3b8":(o.profit<0||pc(o)>LP())?"#ef4444":"#10b981";
   const m=L.marker([p.lat,p.lng],{icon:L.divIcon({className:"",html:`<div class="mk" style="background:${c}"></div>`,iconSize:[20,20],iconAnchor:[10,10],popupAnchor:[0,-10]})}).addTo(MAP);
   m.bindPopup(`<b>${esc(o.point)}</b><br>Тушум: ${mm(o.revenue)}<br>Фойда: <b style="color:${o.profit<0?"#ef4444":"#10b981"}">${mm(o.profit)}</b><br>Йўқотиш: ${pf(pc(o))}%<br><button class="btn pp" style="height:32px;margin-top:6px">Ҳисобот</button>`);
@@ -244,15 +246,15 @@ function render(){const v=$("v");v.innerHTML=view=="d"?dash():view=="r"?rep():vi
  document.querySelectorAll("#tabs .btn").forEach(b=>b.classList.toggle("on",b.dataset.v==view));if(view=="d")mapInit()}
 async function enter(s){const u=s.user;$("who").textContent=ME=u.email;
  const{data}=await sb.from("profiles").select("role").eq("user_id",u.id).maybeSingle();role=data?.role;if(!role||role=="pending"){$("er").textContent="Ҳисобингиз ҳали тасдиқланмаган. Админга хабар беринг.";await sb.auth.signOut();return}editor=role=="admin"||role=="accountant";
- document.querySelectorAll("[data-w]").forEach(b=>b.hidden=!editor);$("login").hidden=true;$("app").hidden=false;
+ document.querySelectorAll("[data-w]").forEach(b=>b.hidden=!editor);document.body.className="in";
  const o=[];for(let k=0;k<24;k++){const d=new Date(2027,k,1);o.push(`<option value="${d.getFullYear()}-${P2(d.getMonth()+1)}-01">${MN[d.getMonth()]} ${d.getFullYear()}</option>`)}
  $("mo").innerHTML=o.join("");mon=today().slice(0,8)+"01";if(mon<"2027-01-01")mon="2027-01-01";if(mon>"2028-12-01")mon="2028-12-01";view=editor?"e":"d";$("mo").value=mon;$("v").innerHTML='<div class="c">Юкланмоқда…</div>';await refresh()}
 async function auth(up){const em=$("em").value.trim(),pw=$("pw").value;$("er").textContent="";
  const r=up?await sb.auth.signUp({email:em,password:pw}):await sb.auth.signInWithPassword({email:em,password:pw});
  if(r.error)return $("er").textContent=r.error.message;if(r.data.session)enter(r.data.session);else $("er").textContent="Почтангизни текширинг: тасдиқлаш хати юборилди."}
 $("go").onclick=()=>auth(false);$("su").onclick=()=>auth(true);$("pw").onkeydown=e=>{if(e.key=="Enter")auth(false)};
-$("lo").onclick=async()=>{await sb.auth.signOut();$("app").hidden=true;$("login").hidden=false};
-$("th").onclick=()=>{const d=document.documentElement.dataset.theme=="dark"?"light":"dark";document.documentElement.dataset.theme=d;try{localStorage.setItem("th",d)}catch(e){}if(view=="d"&&!$("app").hidden)render()};
+$("lo").onclick=async()=>{await sb.auth.signOut();document.body.className="guest"};
+$("th").onclick=()=>{const d=document.documentElement.dataset.theme=="dark"?"light":"dark";document.documentElement.dataset.theme=d;try{localStorage.setItem("th",d)}catch(e){}if(view=="d"&&document.body.className=="in")render()};
 $("mo").onchange=async()=>{mon=$("mo").value;$("v").innerHTML='<div class="c">Юкланмоқда…</div>';await mrefresh()};
 $("tabs").onclick=e=>{const b=e.target.closest(".btn");if(b){view=b.dataset.v;render()}};
 $("v").onclick=async e=>{const t=e.target;let b;
