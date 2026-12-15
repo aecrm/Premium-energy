@@ -34,3 +34,22 @@ select fname, pid, pname, src, obtained, sold, rev, el, cm, va, tn,
        exp_sum,
        rev-el-cm-va-tn-(case when fb>0 then pb*pr else 0 end)-exp_sum
 from g order by fname, pname $$;
+
+-- 003: ўчирганда боғлиқ маълумот ҳам ўчади (каскад), эски қоидани админ ўчира олади (ишга туширилган)
+alter table points drop constraint points_firm_id_fkey, add constraint points_firm_id_fkey foreign key (firm_id) references firms on delete cascade;
+alter table firm_taxes drop constraint firm_taxes_firm_id_fkey, add constraint firm_taxes_firm_id_fkey foreign key (firm_id) references firms on delete cascade;
+alter table firm_taxes drop constraint firm_taxes_tax_type_id_fkey, add constraint firm_taxes_tax_type_id_fkey foreign key (tax_type_id) references tax_types on delete cascade;
+alter table point_terms drop constraint point_terms_point_id_fkey, add constraint point_terms_point_id_fkey foreign key (point_id) references points on delete cascade;
+alter table readings drop constraint readings_point_id_fkey, add constraint readings_point_id_fkey foreign key (point_id) references points on delete cascade;
+alter table device_readings drop constraint device_readings_point_id_fkey, add constraint device_readings_point_id_fkey foreign key (point_id) references points on delete cascade;
+alter table sales drop constraint sales_point_id_fkey, add constraint sales_point_id_fkey foreign key (point_id) references points on delete cascade;
+alter table expenses drop constraint expenses_point_id_fkey, add constraint expenses_point_id_fkey foreign key (point_id) references points on delete cascade;
+alter table expenses drop constraint expenses_type_id_fkey, add constraint expenses_type_id_fkey foreign key (type_id) references expense_types on delete cascade;
+create or replace function protect_history() returns trigger language plpgsql as $$
+begin
+ if tg_op='DELETE' and coalesce(app_role(),'')='admin' then return old; end if;
+ if old.valid_from < date_trunc('month',current_date)::date then
+  raise exception 'Эски давр қоидасини ўзгартириб бўлмайди. Янги қатор қўшинг (valid_from билан).';
+ end if;
+ if tg_op='DELETE' then return old; else return new; end if;
+end $$;
