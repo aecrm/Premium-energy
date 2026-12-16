@@ -154,10 +154,10 @@ const lf=()=>LFP||(LFP=new Promise((ok,no)=>{const c=document.createElement("lin
 async function mapInit(){if(MAP){MAP.remove();MAP=null}const el=$("map");if(!el)return;
  try{await lf()}catch(e){el.innerHTML='<div style="padding:20px;color:var(--mu)">Харита юкланмади. Интернетни текширинг.</div>';return}
  if($("map")!==el)return;const dk=document.documentElement.dataset.theme=="dark";el.classList.toggle("dk",dk);MAP=L.map(el,{scrollWheelZoom:false});
- L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",{maxZoom:19,attribution:"© OpenStreetMap © CARTO"}).addTo(MAP);
+ L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}).addTo(MAP);
  const b=[];dash();DB.L.forEach((o,i)=>{const p=DB.pt.find(x=>x.id==o.point_id);if(!p||p.lat==null)return;const c=!o.revenue?"#94a3b8":(o.profit<0||pc(o)>LP())?"#ef4444":"#10b981";
   const m=L.marker([p.lat,p.lng],{icon:L.divIcon({className:"",html:`<div class="mk" style="background:${c}"></div>`,iconSize:[20,20],iconAnchor:[10,10],popupAnchor:[0,-10]})}).addTo(MAP);
-  m.bindPopup(`<b>${esc(o.point)}</b><br>Тушум: ${mm(o.revenue)}<br>Фойда: <b style="color:${o.profit<0?"#ef4444":"#10b981"}">${mm(o.profit)}</b><br>Йўқотиш: ${pf(pc(o))}%<br><button class="btn pp" style="height:32px;margin-top:6px">Ҳисобот</button>`);
+  m.bindPopup(`<b>${esc(o.point)}</b><br>Тушум: ${mm(o.revenue)}<br>Фойда: <b style="color:${o.profit<0?"#ef4444":"#10b981"}">${mm(o.profit)}</b><br>Йўқотиш: ${pf(pc(o))}%<br><button class="btn pp" style="height:32px;margin-top:6px">Ҳисобот</button><br><a href="https://yandex.com/maps/?pt=${p.lng},${p.lat}&z=16&l=map" target="_blank" rel="noopener" style="display:inline-block;margin-top:8px;color:#0d9488">Яндекс Харитада очиш</a>`);
   m.on("popupopen",e=>{const bt=e.popup.getElement().querySelector(".pp");if(bt)bt.onclick=()=>open(i)});b.push([p.lat,p.lng])});
  b.length==1?MAP.setView(b[0],14):MAP.fitBounds(b,{padding:[30,30],maxZoom:14})}
 let ri=0;
